@@ -5,9 +5,11 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
     instrument: ObserveInstrument,
   });
-  
 
-  await app.listen(process.env.PORT ?? 3000);
+  await app.listen(process.env.PORT ?? 8080);
+
+  const url = await app.getUrl();
+  console.log(`Gateway rodando em `, url);
 }
 
 await bootstrap();
